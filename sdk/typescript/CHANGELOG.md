@@ -15,6 +15,97 @@
 * **`waitAndRedeem()` and `waitForApproval()` no longer throw when the wait times out.** The engine answers a wait that ends while the review is still pending with HTTP 408, and the client treated that as an error, so a short `timeoutMs` threw `AuthEngineError`. A timed-out wait now returns the pending item, and `waitAndRedeem()` returns `allowed: false` with `still pending after <timeoutMs>ms`, as documented and as the Python SDK does.
 * The React `useAgentPermission` hook reports `decision: "compute"` (with `canExecute: false`) for a compute decision.
 
+## [0.3.3](https://github.com/prakharsharma13/ai-lelu/compare/typescript-sdk-v0.3.3...typescript-sdk-v0.3.3) (2026-12-10)
+
+
+### ⚠ BREAKING CHANGES
+
+* **sdk:** Python and Go clients no longer default to the cloud when only an API key is given. Pass base_url / BaseURL (or set LELU_BASE_URL) explicitly.
+* **engine:** allowed is false for compute redirects and for read_only downgrades of non-read actions. Set LELU_LEGACY_COMPUTE=true on the engine for the old compute behaviour.
+* **sdk-typescript:** AuthDecision.allowed is false for a compute decision (it was true, copied from the engine), and a compute decision without a safe tool is returned as a deny. Branch on `decision` (or `computed`) to run safeTool with safeArgs.
+* **sdk-typescript:** auth.handler refuses every route except GET /ok until an `authenticate` option is passed, and ignores `resolvedBy` in the request body.
+
+### Features
+
+* **engine:** standing grants, multi-reviewer quorum, escalation and execution receipts ([cd922e1](https://github.com/prakharsharma13/ai-lelu/commit/cd922e1e468606629545568c51bfc95bd313cb81))
+* **engine:** standing grants, multi-reviewer quorum, escalation and execution receipts ([af69a86](https://github.com/prakharsharma13/ai-lelu/commit/af69a8602ce6ea26c3288e20b4f5a637de92a85b))
+* **sdk-ts:** lelu() factory, mountable handler, zero-config local engine discovery ([5acd082](https://github.com/prakharsharma13/ai-lelu/commit/5acd08291a1ba81dca1bae203b4dccbef140dde4))
+* **sdk:** add Strands Agents integration for Python and TypeScript ([23f3dcb](https://github.com/prakharsharma13/ai-lelu/commit/23f3dcb0f3a3988a7926235e644b720be35cb122))
+* **sdk:** close TS/Python SDK parity gaps + backfill changelogs ([ae42b0e](https://github.com/prakharsharma13/ai-lelu/commit/ae42b0ee9664a0d7626b2c99d14403b1a395bb24))
+* session taint rules, review egress after a sensitive read ([#151](https://github.com/prakharsharma13/ai-lelu/issues/151)) ([71b3b75](https://github.com/prakharsharma13/ai-lelu/commit/71b3b750a5023f94698634540a7617364457ddb1))
+* session taint rules, review egress after a sensitive read ([#151](https://github.com/prakharsharma13/ai-lelu/issues/151)) ([2351b1f](https://github.com/prakharsharma13/ai-lelu/commit/2351b1fbc9a5a503040050dbb01d93a7dde286a6))
+
+
+### Bug Fixes
+
+* **engine:** return allowed:false for read-only writes and compute redirects ([6ca2aa1](https://github.com/prakharsharma13/ai-lelu/commit/6ca2aa149bec958d7efc037c552a245ffdc43409)), closes [#114](https://github.com/prakharsharma13/ai-lelu/issues/114) [#115](https://github.com/prakharsharma13/ai-lelu/issues/115)
+* **engine:** show reviewers the arguments an approval is bound to ([022955b](https://github.com/prakharsharma13/ai-lelu/commit/022955ba4357ed90787caff7bf32fae43b4e7fcc))
+* install.sh finds the engine release and verifies it; changelog cleanup ([b6bf7c6](https://github.com/prakharsharma13/ai-lelu/commit/b6bf7c6a63eb8ddea8babc13d70223f64747ccf2))
+* make agent registry responses match the SDKs ([a75d52e](https://github.com/prakharsharma13/ai-lelu/commit/a75d52ec51277319b4fb206412c4c774e2718757))
+* make agent registry responses match the SDKs ([6431bec](https://github.com/prakharsharma13/ai-lelu/commit/6431becd8b6c8036626a130a44ef258a6e60e00c))
+* REST accepts context.signal and actor; SDK reports real latencyMs and rule ([07886d3](https://github.com/prakharsharma13/ai-lelu/commit/07886d3a71fda401e140fba3ac62d6cfd400fbff))
+* **sdk-ts:** bin paths were silently dropped from every npm publish ([b8506e1](https://github.com/prakharsharma13/ai-lelu/commit/b8506e13442c11c77f1a5112fddc4f93de25db50))
+* **sdk-ts:** lazy-load better-sqlite3 so plain import doesn't crash ([6e0f820](https://github.com/prakharsharma13/ai-lelu/commit/6e0f820eb43a78b2ffc924e021db9f9a6b6d2519))
+* **sdk-typescript:** load optional OpenAI peer lazily ([65f689f](https://github.com/prakharsharma13/ai-lelu/commit/65f689f5e53f27b878b157be203d4bcd7a8e1647))
+* **sdk-typescript:** load optional OpenAI peer lazily ([8ea6340](https://github.com/prakharsharma13/ai-lelu/commit/8ea63408ccb7d1ad4d0a69d63a6e05426b645f2d))
+* **sdk-typescript:** redeemReview returns refusal result on 403 ([ba6434c](https://github.com/prakharsharma13/ai-lelu/commit/ba6434c408166a382a4dc3ab8c161613b9b094b8))
+* **sdk-typescript:** redeemReview returns refusal result on 403 ([8f00af5](https://github.com/prakharsharma13/ai-lelu/commit/8f00af5ce045b250861334767eaefb57736784ac))
+* **sdk-typescript:** report allowed: false on a compute decision ([ed8954f](https://github.com/prakharsharma13/ai-lelu/commit/ed8954f3768e0a1a52e64c289d9c29c421593d2c))
+* **sdk-typescript:** report real latencyMs and rule in authorize() ([492f235](https://github.com/prakharsharma13/ai-lelu/commit/492f235b8a0b6c5dc94ace67bd2c48316de54e24))
+* **sdk-typescript:** require app authentication in auth.handler ([6532b88](https://github.com/prakharsharma13/ai-lelu/commit/6532b88a06e58ceca87ea6e20bf4791fc2616169))
+* **sdk-typescript:** return pending instead of throwing when a review wait times out ([70bbb26](https://github.com/prakharsharma13/ai-lelu/commit/70bbb265abeb4b879636a6fc04e06b95c9ca40dd))
+* **sdk,platform:** verified confidence signals, honest default URL, API-key policy routes ([eb3a417](https://github.com/prakharsharma13/ai-lelu/commit/eb3a41721df65a59fe474f8d46ce44423968a7e4))
+* **sdk:** an API key alone no longer selects the cloud; add a compatibility page ([#136](https://github.com/prakharsharma13/ai-lelu/issues/136)) ([241ae90](https://github.com/prakharsharma13/ai-lelu/commit/241ae906ac641b8bed6798574abacf9015e08541))
+* **sdk:** compute is not allowed; timed-out waits return pending; docs examples branch on the decision ([1908045](https://github.com/prakharsharma13/ai-lelu/commit/19080452e316b40717a8b98942f4c47311926f16))
+* **sdk:** correct SimulatorDecision.outcome literal to match the engine ([a85360a](https://github.com/prakharsharma13/ai-lelu/commit/a85360a133373d9a1e8dd72f03c4c4e493fdfab9))
+* **sdk:** give the TypeScript SDK the redemption path, and verify both sides ([03c9a33](https://github.com/prakharsharma13/ai-lelu/commit/03c9a33a45207cb61c1d033abd91443ba7ccbe2a))
+* **sdk:** make both CI gates pass — mypy on the Strands module, tsc on openai ([bbd9cdf](https://github.com/prakharsharma13/ai-lelu/commit/bbd9cdfc8af81fa0e1d66315e0430da7d6eba94f))
+* **sdk:** rewrite the Strands integration against the real intervention API ([6c0c590](https://github.com/prakharsharma13/ai-lelu/commit/6c0c590e3aee6a27e6725daa53f15e14f51415e2))
+* **sdk:** send resource on authorize and explain non-JSON engine responses ([6966aed](https://github.com/prakharsharma13/ai-lelu/commit/6966aed0773d82b1fcd4cd6fdc743315277c1204))
+* **security:** correct four confidence/enforcement bugs across engine and SDKs ([73498cb](https://github.com/prakharsharma13/ai-lelu/commit/73498cb0c7896f9b12fafab9dbfc4d38c1833f3a))
+* ten open issues: OAuth redirect audit, Go SDK engine route and discovery, plugin path rules, fuzz tests, CI hardening, and docs ([#289](https://github.com/prakharsharma13/ai-lelu/issues/289)) ([7a3cb9f](https://github.com/prakharsharma13/ai-lelu/commit/7a3cb9ff31919c3d02ca6733d24e64622e79d5d2))
+
+
+### Documentation
+
+* **changelog:** file shipped notes under their releases and drop doubled entries ([89ce782](https://github.com/prakharsharma13/ai-lelu/commit/89ce782c00fce3661c11c8b5a999a3764868fb2c))
+* fix first-use docs and examples from the Nauro pilot (round 1) ([3e1906f](https://github.com/prakharsharma13/ai-lelu/commit/3e1906fc68a20c9ef12335b772c511a83531ae95))
+* fix the pages Nauro round 2 found still out of date ([ac2d57a](https://github.com/prakharsharma13/ai-lelu/commit/ac2d57ad1c78caa3f55c13b36a6aa93a655b04f0))
+* fix the pages Nauro round 2 found still out of date ([3769938](https://github.com/prakharsharma13/ai-lelu/commit/376993891651fcacf2e7a819461de387599113b5))
+* **platform:** update SSO and self-hosting guidance ([71e26e6](https://github.com/prakharsharma13/ai-lelu/commit/71e26e6ebbb9fbdd9641229340118b16eb0b855a))
+* **platform:** update SSO and self-hosting guidance ([d5bcaf6](https://github.com/prakharsharma13/ai-lelu/commit/d5bcaf673d28d1c18a45c624e71bfd25b30488de))
+* **sdk-ts:** quick start leads with zero-config, key moved to optional section ([b27e8c0](https://github.com/prakharsharma13/ai-lelu/commit/b27e8c0ccbec3bc43771583f4515dcdf205b573a))
+* **sdk:** correct the changelogs to the API that actually ships ([ff945d0](https://github.com/prakharsharma13/ai-lelu/commit/ff945d0114eccce98831fc61982faa3221c36850))
+* **sdk:** say what the hosted cloud serves in the TypeScript client comments ([f2c2f2f](https://github.com/prakharsharma13/ai-lelu/commit/f2c2f2f5d9b6d51aa37d7f85892302e836a7797a))
+
+
+### Miscellaneous
+
+* **deps-dev:** bump @types/node in /sdk/typescript ([#330](https://github.com/prakharsharma13/ai-lelu/issues/330)) ([80b40cc](https://github.com/prakharsharma13/ai-lelu/commit/80b40cc0dd3801be1d394b08008fd443f697aea3))
+* **npm:** repository URLs that match npm provenance ([3334d88](https://github.com/prakharsharma13/ai-lelu/commit/3334d88f09faf6b437b37495bdbfac61d3d19c75))
+* **npm:** repository URLs that match npm provenance ([0fd12e1](https://github.com/prakharsharma13/ai-lelu/commit/0fd12e17127a36b1bfa537439d9089430d7d4d67))
+* release main ([e7ab650](https://github.com/prakharsharma13/ai-lelu/commit/e7ab65097c9b1471bf378745e980e3e56d16f684))
+* release main ([0ded5fe](https://github.com/prakharsharma13/ai-lelu/commit/0ded5fec75a8a39764fb9bd8f6c49a57e8061218))
+* release main ([7e46f4d](https://github.com/prakharsharma13/ai-lelu/commit/7e46f4d685e602ef5862b640a208a8b99231db9b))
+* release main ([e7eb762](https://github.com/prakharsharma13/ai-lelu/commit/e7eb76297bff0b022b52888080e1758ea5555de3))
+* release main ([0b9855c](https://github.com/prakharsharma13/ai-lelu/commit/0b9855cf03a3abf727946a5a526a5bac52151543))
+* release main ([700a3d0](https://github.com/prakharsharma13/ai-lelu/commit/700a3d09cd2b2aded2e9aedb9990805ad0242530))
+* release main ([9110f8d](https://github.com/prakharsharma13/ai-lelu/commit/9110f8d07d65c0842b1d80833095ec9a28bb6086))
+* release main ([a550504](https://github.com/prakharsharma13/ai-lelu/commit/a5505045d2d46d862b373c0cfb54eb99c1d4ba74))
+* release main ([7525ffc](https://github.com/prakharsharma13/ai-lelu/commit/7525ffcd32533148cc80287067fb8ab069e87b6e))
+* release main ([eb34e88](https://github.com/prakharsharma13/ai-lelu/commit/eb34e88db06535f4d6ba4ded83e87913fe928e58))
+* release main ([53dd01f](https://github.com/prakharsharma13/ai-lelu/commit/53dd01ff783bba4c62bb94bcb840e0da767c50d7))
+* release main ([e3fc222](https://github.com/prakharsharma13/ai-lelu/commit/e3fc22290d59530aca206fb83e62766900cd7dc4))
+* release main ([6e97bf5](https://github.com/prakharsharma13/ai-lelu/commit/6e97bf513d8c2e9eab1892914f5040ee2a2d1c45))
+* release main ([1943084](https://github.com/prakharsharma13/ai-lelu/commit/1943084116fb4aa47ceba91e41cc1c5ded773924))
+* release main ([ac8df23](https://github.com/prakharsharma13/ai-lelu/commit/ac8df2315d1d0effd12e8bf5ac39e91410c6d862))
+* release main ([979e861](https://github.com/prakharsharma13/ai-lelu/commit/979e86185c79b66c6bb89b24a1bd3a6e2447d1dd))
+* release main ([#244](https://github.com/prakharsharma13/ai-lelu/issues/244)) ([702e1a9](https://github.com/prakharsharma13/ai-lelu/commit/702e1a932c9e7bb90295d3b674ce23a12ef77e2f))
+* release main ([#275](https://github.com/prakharsharma13/ai-lelu/issues/275)) ([1ea3b33](https://github.com/prakharsharma13/ai-lelu/commit/1ea3b3323e6447684a5b90ba0b696e0123ed1bbf))
+* remove dead files and committed engine binary ([ae2b4f4](https://github.com/prakharsharma13/ai-lelu/commit/ae2b4f443c7b319a5a80d44c9a8bddc8483d291c))
+* **sdk-ts:** bump to 0.0.33 — republish with corrected README ([743fe04](https://github.com/prakharsharma13/ai-lelu/commit/743fe04969fa29a2b4c170b881a5c8baede05715))
+* **sdk:** release python 0.4.41 and typescript 0.0.36 ([5e7dfe1](https://github.com/prakharsharma13/ai-lelu/commit/5e7dfe19e5d5c2d4fc4efb646aefd4968d15de88))
+
 ## [0.3.3](https://github.com/Lelu-ai/lelu/compare/typescript-sdk-v0.3.2...typescript-sdk-v0.3.3) (2026-12-09)
 
 

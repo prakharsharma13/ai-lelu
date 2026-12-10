@@ -9,6 +9,91 @@
 * **Clear errors for non-JSON and 404/501 responses.** An HTML page from a server that does not serve an endpoint (the hosted cloud does not serve the review queue) now raises `AuthEngineError` saying `<METHOD> <path> returned HTTP <status> with a non-JSON body (<content-type>)` instead of a JSON decode error or the whole page, and a JSON 404/501 names the request and status with the server's `error` message. The error has new `method`, `path`, `content_type` and `body_preview` (at most 100 characters) attributes.
 * **A compute decision without a safe tool is a deny.** When the engine answers `compute` with no (or an empty) `safe_tool`, `authorize()` returns `decision="deny"` with the reason `compute decision without a safe tool`, rather than a redirect to nothing. `safe_tool` and `safe_args` are now set only on a compute decision; the engine can echo a rule's `safe_tool` on a deny or a review, and the Strands guard read that as a redirect.
 
+## [0.5.3](https://github.com/prakharsharma13/ai-lelu/compare/python-sdk-v0.5.3...python-sdk-v0.5.3) (2026-12-10)
+
+
+### ⚠ BREAKING CHANGES
+
+* **sdk:** Python and Go clients no longer default to the cloud when only an API key is given. Pass base_url / BaseURL (or set LELU_BASE_URL) explicitly.
+* **engine:** allowed is false for compute redirects and for read_only downgrades of non-read actions. Set LELU_LEGACY_COMPUTE=true on the engine for the old compute behaviour.
+* **sdk-python:** auth.handler refuses everything but GET /ok until lelu() is given an authenticate callback, and ignores resolved_by in request bodies.
+
+### Features
+
+* add LangChain tool authorization wrapper ([dda6280](https://github.com/prakharsharma13/ai-lelu/commit/dda628077235b5095428339eb484f26a7ad1735e))
+* add LangChain tool authorization wrapper ([2c3b7c9](https://github.com/prakharsharma13/ai-lelu/commit/2c3b7c9743a135137a7b31e922962bb160e3d5a1))
+* **engine:** standing grants, multi-reviewer quorum, escalation and execution receipts ([cd922e1](https://github.com/prakharsharma13/ai-lelu/commit/cd922e1e468606629545568c51bfc95bd313cb81))
+* **engine:** standing grants, multi-reviewer quorum, escalation and execution receipts ([af69a86](https://github.com/prakharsharma13/ai-lelu/commit/af69a8602ce6ea26c3288e20b4f5a637de92a85b))
+* **python-sdk:** expose approval redemption via wait_and_redeem ([6e04bee](https://github.com/prakharsharma13/ai-lelu/commit/6e04bee24ac8ee63819b351359a7f03d6f9ae807))
+* **sdk-python:** 0.4.0 — align with current engine API ([b016b17](https://github.com/prakharsharma13/ai-lelu/commit/b016b1757617eed43e8732b3121ed7e4397b7019))
+* **sdk-python:** lelu() factory + zero-config local engine discovery ([db7b7b0](https://github.com/prakharsharma13/ai-lelu/commit/db7b7b0ca58a46aa9e6f0c14d1a8c635cdf36b20))
+* **sdk-python:** send confidence_signal and add signal_from builders ([ebbdf8e](https://github.com/prakharsharma13/ai-lelu/commit/ebbdf8e12c90e62e716535c80ece36ce2e4de541))
+* **sdk-python:** send confidence_signal and add signal_from builders ([#121](https://github.com/prakharsharma13/ai-lelu/issues/121)) ([6876a18](https://github.com/prakharsharma13/ai-lelu/commit/6876a1858224abbdbad83fa0014c7fe0306f5eb4))
+* **sdk:** add Strands Agents integration for Python and TypeScript ([23f3dcb](https://github.com/prakharsharma13/ai-lelu/commit/23f3dcb0f3a3988a7926235e644b720be35cb122))
+* **sdk:** close TS/Python SDK parity gaps + backfill changelogs ([ae42b0e](https://github.com/prakharsharma13/ai-lelu/commit/ae42b0ee9664a0d7626b2c99d14403b1a395bb24))
+* session taint rules, review egress after a sensitive read ([#151](https://github.com/prakharsharma13/ai-lelu/issues/151)) ([71b3b75](https://github.com/prakharsharma13/ai-lelu/commit/71b3b750a5023f94698634540a7617364457ddb1))
+* session taint rules, review egress after a sensitive read ([#151](https://github.com/prakharsharma13/ai-lelu/issues/151)) ([2351b1f](https://github.com/prakharsharma13/ai-lelu/commit/2351b1fbc9a5a503040050dbb01d93a7dde286a6))
+
+
+### Bug Fixes
+
+* **engine:** return allowed:false for read-only writes and compute redirects ([6ca2aa1](https://github.com/prakharsharma13/ai-lelu/commit/6ca2aa149bec958d7efc037c552a245ffdc43409)), closes [#114](https://github.com/prakharsharma13/ai-lelu/issues/114) [#115](https://github.com/prakharsharma13/ai-lelu/issues/115)
+* **engine:** show reviewers the arguments an approval is bound to ([022955b](https://github.com/prakharsharma13/ai-lelu/commit/022955ba4357ed90787caff7bf32fae43b4e7fcc))
+* install.sh finds the engine release and verifies it; changelog cleanup ([b6bf7c6](https://github.com/prakharsharma13/ai-lelu/commit/b6bf7c6a63eb8ddea8babc13d70223f64747ccf2))
+* make agent registry responses match the SDKs ([a75d52e](https://github.com/prakharsharma13/ai-lelu/commit/a75d52ec51277319b4fb206412c4c774e2718757))
+* make agent registry responses match the SDKs ([6431bec](https://github.com/prakharsharma13/ai-lelu/commit/6431becd8b6c8036626a130a44ef258a6e60e00c))
+* **python-sdk:** take the decision object for redemption, not a bare ID ([e54a24f](https://github.com/prakharsharma13/ai-lelu/commit/e54a24f9a7272618c589e381d4c95914c865c333))
+* **sdk-python:** read __version__ from the installed package ([e7cf61a](https://github.com/prakharsharma13/ai-lelu/commit/e7cf61a9cfda7c4b8bf4d9c0f3bd9d624911d503))
+* **sdk-python:** reviewer key on approve/deny; require authentication on auth.handler ([c4ed72e](https://github.com/prakharsharma13/ai-lelu/commit/c4ed72e0cebe32399a766585d38171e47ce45e5c))
+* **sdk-python:** silence mypy no-any-return on raw-payload engine status methods ([12c215d](https://github.com/prakharsharma13/ai-lelu/commit/12c215de967d96d7837f0dac51dd7c509e5e2493))
+* **sdk-python:** skip test_fastapi.py gracefully when fastapi isn't installed ([50ee7eb](https://github.com/prakharsharma13/ai-lelu/commit/50ee7eb9570c9df4e470ac292d239a2ed0744c2a))
+* **sdk-python:** treat a compute decision without a safe tool as deny ([fedfc69](https://github.com/prakharsharma13/ai-lelu/commit/fedfc6941bf9d945c13a8ca7739b3590b0851e3c))
+* **sdk/python:** satisfy mypy in LangChain fallback base tool ([489e2f4](https://github.com/prakharsharma13/ai-lelu/commit/489e2f4179f073d534ddc7591e545518d2e106ec))
+* **sdk:** an API key alone no longer selects the cloud; add a compatibility page ([#136](https://github.com/prakharsharma13/ai-lelu/issues/136)) ([241ae90](https://github.com/prakharsharma13/ai-lelu/commit/241ae906ac641b8bed6798574abacf9015e08541))
+* **sdk:** compute is not allowed; timed-out waits return pending; docs examples branch on the decision ([1908045](https://github.com/prakharsharma13/ai-lelu/commit/19080452e316b40717a8b98942f4c47311926f16))
+* **sdk:** correct SimulatorDecision.outcome literal to match the engine ([a85360a](https://github.com/prakharsharma13/ai-lelu/commit/a85360a133373d9a1e8dd72f03c4c4e493fdfab9))
+* **sdk:** make both CI gates pass — mypy on the Strands module, tsc on openai ([bbd9cdf](https://github.com/prakharsharma13/ai-lelu/commit/bbd9cdfc8af81fa0e1d66315e0430da7d6eba94f))
+* **sdk:** rewrite the Strands integration against the real intervention API ([6c0c590](https://github.com/prakharsharma13/ai-lelu/commit/6c0c590e3aee6a27e6725daa53f15e14f51415e2))
+* **sdk:** send resource on authorize and explain non-JSON engine responses ([6966aed](https://github.com/prakharsharma13/ai-lelu/commit/6966aed0773d82b1fcd4cd6fdc743315277c1204))
+* **sdk:** stop the Strands tests breaking collection without strands-agents ([88fd4e8](https://github.com/prakharsharma13/ai-lelu/commit/88fd4e874561e6c2eb4d2247d671ea885a91d03f))
+* **security:** correct four confidence/enforcement bugs across engine and SDKs ([73498cb](https://github.com/prakharsharma13/ai-lelu/commit/73498cb0c7896f9b12fafab9dbfc4d38c1833f3a))
+
+
+### Documentation
+
+* add LangChain authorization example ([69f1000](https://github.com/prakharsharma13/ai-lelu/commit/69f1000767aad5b04b30538e5f2d493f3a4fd2c6))
+* **changelog:** file shipped notes under their releases and drop doubled entries ([89ce782](https://github.com/prakharsharma13/ai-lelu/commit/89ce782c00fce3661c11c8b5a999a3764868fb2c))
+* fix first-use docs and examples from the Nauro pilot (round 1) ([3e1906f](https://github.com/prakharsharma13/ai-lelu/commit/3e1906fc68a20c9ef12335b772c511a83531ae95))
+* **sdk:** correct the changelogs to the API that actually ships ([ff945d0](https://github.com/prakharsharma13/ai-lelu/commit/ff945d0114eccce98831fc61982faa3221c36850))
+
+
+### Miscellaneous
+
+* **deps:** update opentelemetry-instrumentation requirement ([#300](https://github.com/prakharsharma13/ai-lelu/issues/300)) ([3c5d60a](https://github.com/prakharsharma13/ai-lelu/commit/3c5d60a47ef14e0417554ebf36efd56aaab40976))
+* **deps:** update opentelemetry-sdk requirement in /sdk/python ([#299](https://github.com/prakharsharma13/ai-lelu/issues/299)) ([e57179d](https://github.com/prakharsharma13/ai-lelu/commit/e57179dadbc9fb9641823290b1b9fc3f62b7af0f))
+* **deps:** update orjson requirement in /sdk/python ([#298](https://github.com/prakharsharma13/ai-lelu/issues/298)) ([97c82b6](https://github.com/prakharsharma13/ai-lelu/commit/97c82b6a45edf1e58b3701d6c1609da15a7cac59))
+* **deps:** update pytest-cov requirement in /sdk/python ([#297](https://github.com/prakharsharma13/ai-lelu/issues/297)) ([ee68760](https://github.com/prakharsharma13/ai-lelu/commit/ee68760300882efa4bfa744f06f4699751ad839d))
+* **python-sdk:** release 0.4.4 ([450221a](https://github.com/prakharsharma13/ai-lelu/commit/450221aade022bc9815cb3e754161021e9de7363))
+* release main ([e7ab650](https://github.com/prakharsharma13/ai-lelu/commit/e7ab65097c9b1471bf378745e980e3e56d16f684))
+* release main ([0ded5fe](https://github.com/prakharsharma13/ai-lelu/commit/0ded5fec75a8a39764fb9bd8f6c49a57e8061218))
+* release main ([7e46f4d](https://github.com/prakharsharma13/ai-lelu/commit/7e46f4d685e602ef5862b640a208a8b99231db9b))
+* release main ([e7eb762](https://github.com/prakharsharma13/ai-lelu/commit/e7eb76297bff0b022b52888080e1758ea5555de3))
+* release main ([9110f8d](https://github.com/prakharsharma13/ai-lelu/commit/9110f8d07d65c0842b1d80833095ec9a28bb6086))
+* release main ([a550504](https://github.com/prakharsharma13/ai-lelu/commit/a5505045d2d46d862b373c0cfb54eb99c1d4ba74))
+* release main ([7525ffc](https://github.com/prakharsharma13/ai-lelu/commit/7525ffcd32533148cc80287067fb8ab069e87b6e))
+* release main ([eb34e88](https://github.com/prakharsharma13/ai-lelu/commit/eb34e88db06535f4d6ba4ded83e87913fe928e58))
+* release main ([ab0958b](https://github.com/prakharsharma13/ai-lelu/commit/ab0958bd13628681de3b072b6e63120d0aa82a86))
+* release main ([8071219](https://github.com/prakharsharma13/ai-lelu/commit/807121934949b22a50b9bfab1711a2b7d24650f1))
+* release main ([ac8df23](https://github.com/prakharsharma13/ai-lelu/commit/ac8df2315d1d0effd12e8bf5ac39e91410c6d862))
+* release main ([979e861](https://github.com/prakharsharma13/ai-lelu/commit/979e86185c79b66c6bb89b24a1bd3a6e2447d1dd))
+* release main ([#244](https://github.com/prakharsharma13/ai-lelu/issues/244)) ([702e1a9](https://github.com/prakharsharma13/ai-lelu/commit/702e1a932c9e7bb90295d3b674ce23a12ef77e2f))
+* release main ([#275](https://github.com/prakharsharma13/ai-lelu/issues/275)) ([1ea3b33](https://github.com/prakharsharma13/ai-lelu/commit/1ea3b3323e6447684a5b90ba0b696e0123ed1bbf))
+* **release:** prepare engine 0.2.0 and python-sdk 0.5.0 ([904788e](https://github.com/prakharsharma13/ai-lelu/commit/904788ebdff5b3cd07fb1a42f7ef2af0667170cb))
+* remove dead files and committed engine binary ([ae2b4f4](https://github.com/prakharsharma13/ai-lelu/commit/ae2b4f443c7b319a5a80d44c9a8bddc8483d291c))
+* **sdk-python:** list pytest-httpx in requirements-test.txt ([aa148ce](https://github.com/prakharsharma13/ai-lelu/commit/aa148ce761fcf6a9976e3dc0c5d9dc9d29ff8137))
+* **sdk:** release python 0.4.41 and typescript 0.0.36 ([5e7dfe1](https://github.com/prakharsharma13/ai-lelu/commit/5e7dfe19e5d5c2d4fc4efb646aefd4968d15de88))
+* **sdk:** stop tracking stale Python build artifacts ([73afc66](https://github.com/prakharsharma13/ai-lelu/commit/73afc665bee91786723985f738f25960d678a4cc))
+
 ## [0.5.3](https://github.com/Lelu-ai/lelu/compare/python-sdk-v0.5.2...python-sdk-v0.5.3) (2026-12-09)
 
 

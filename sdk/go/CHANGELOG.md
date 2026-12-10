@@ -1,5 +1,34 @@
 # Changelog
 
+## [0.3.0](https://github.com/prakharsharma13/ai-lelu/compare/go-sdk-v0.2.0...go-sdk-v0.3.0) (2026-12-10)
+
+
+### ⚠ BREAKING CHANGES
+
+* **sdk:** Python and Go clients no longer default to the cloud when only an API key is given. Pass base_url / BaseURL (or set LELU_BASE_URL) explicitly.
+
+### Bug Fixes
+
+* **sdk:** an API key alone no longer selects the cloud; add a compatibility page ([#136](https://github.com/prakharsharma13/ai-lelu/issues/136)) ([241ae90](https://github.com/prakharsharma13/ai-lelu/commit/241ae906ac641b8bed6798574abacf9015e08541))
+* ten open issues: OAuth redirect audit, Go SDK engine route and discovery, plugin path rules, fuzz tests, CI hardening, and docs ([#289](https://github.com/prakharsharma13/ai-lelu/issues/289)) ([7a3cb9f](https://github.com/prakharsharma13/ai-lelu/commit/7a3cb9ff31919c3d02ca6733d24e64622e79d5d2))
+
+
+### Documentation
+
+* fix first-use docs and examples from the Nauro pilot (round 1) ([3e1906f](https://github.com/prakharsharma13/ai-lelu/commit/3e1906fc68a20c9ef12335b772c511a83531ae95))
+
+
+### Miscellaneous
+
+* **deps:** bump the go group across 1 directory with 3 updates ([#293](https://github.com/prakharsharma13/ai-lelu/issues/293)) ([d0e0d62](https://github.com/prakharsharma13/ai-lelu/commit/d0e0d621096435df37a8ec5ca29a601e9490e47a))
+* release main ([9110f8d](https://github.com/prakharsharma13/ai-lelu/commit/9110f8d07d65c0842b1d80833095ec9a28bb6086))
+* release main ([a550504](https://github.com/prakharsharma13/ai-lelu/commit/a5505045d2d46d862b373c0cfb54eb99c1d4ba74))
+* release main ([7525ffc](https://github.com/prakharsharma13/ai-lelu/commit/7525ffcd32533148cc80287067fb8ab069e87b6e))
+* release main ([eb34e88](https://github.com/prakharsharma13/ai-lelu/commit/eb34e88db06535f4d6ba4ded83e87913fe928e58))
+* release main ([ac8df23](https://github.com/prakharsharma13/ai-lelu/commit/ac8df2315d1d0effd12e8bf5ac39e91410c6d862))
+* release main ([979e861](https://github.com/prakharsharma13/ai-lelu/commit/979e86185c79b66c6bb89b24a1bd3a6e2447d1dd))
+* release main ([#275](https://github.com/prakharsharma13/ai-lelu/issues/275)) ([1ea3b33](https://github.com/prakharsharma13/ai-lelu/commit/1ea3b3323e6447684a5b90ba0b696e0123ed1bbf))
+
 ## [0.2.0](https://github.com/Lelu-ai/lelu/compare/go-sdk-v0.1.10...go-sdk-v0.2.0) (2026-12-09)
 
 
